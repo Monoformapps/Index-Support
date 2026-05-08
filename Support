@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Index Support</title>
+  <meta name="description" content="Support and common questions for Index, the student assignment planner by Monoform Apps." />
+  <style>
+    :root {
+      --bg: #f7faf7;
+      --surface: #ffffff;
+      --ink: #17211c;
+      --muted: #627066;
+      --line: #d8e2da;
+      --accent: #2c7758;
+      --accent-dark: #1e5f45;
+      --soft: #edf4ef;
+      --warm: #f4bf56;
+      --red: #bd4a34;
+      --radius: 10px;
+      --max: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(44, 119, 88, .045) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(44, 119, 88, .045) 1px, transparent 1px),
+        var(--bg);
+      background-size: 42px 42px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 250, 247, .9);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .wrap {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 850;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--warm) 58%, var(--red));
+      box-shadow: 0 10px 24px rgba(23, 33, 28, .18);
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      padding: 8px 10px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: #d9efe5;
+      color: var(--accent-dark);
+    }
+
+    .hero {
+      padding: clamp(54px, 9vw, 104px) 0 44px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(28px, 6vw, 72px);
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: .94;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 21px);
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(44, 119, 88, .22);
+    }
+
+    .button:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(23, 33, 28, .1);
+    }
+
+    .panel-top {
+      height: 7px;
+      background: linear-gradient(90deg, var(--accent), var(--warm), var(--red));
+    }
+
+    .panel-body {
+      padding: 28px;
+    }
+
+    .contact-row {
+      padding: 16px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .contact-row strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-row p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 42px 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-copy {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .checklist li {
+      min-height: 128px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .num {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #d9efe5;
+      color: var(--accent-dark);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 20px 20px;
+      color: var(--muted);
+    }
+
+    .privacy {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .privacy p {
+      margin: 12px 0 0;
+      max-width: 760px;
+      color: rgba(255, 255, 255, .75);
+    }
+
+    .privacy a { color: #fff; }
+
+    footer {
+      margin-top: 34px;
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      nav { justify-content: flex-start; }
+
+      .hero,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .wrap { width: min(100% - 24px, var(--max)); }
+
+      .actions,
+      .button {
+        width: 100%;
+      }
+
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist li {
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Index Support">
+        <span class="mark">I</span>
+        <span>Index Support</span>
+      </a>
+      <nav aria-label="Support navigation">
+        <a href="#contact">Contact</a>
+        <a href="#before-emailing">Before Emailing</a>
+        <a href="#questions">Questions</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Index Support</h1>
+        <p class="lead">
+          Help for Index, the student assignment planner for deadlines, subtasks,
+          focus sessions, widgets, optional Calendar sync, and AI-assisted planning.
+        </p>
+        <div class="actions">
+          <a class="button" href="mailto:dan@monoformapps.com?subject=Index%20Support%20Request">Email support</a>
+          <a href="#questions">Read common questions</a>
+        </div>
+      </div>
+
+      <aside id="contact" class="panel" aria-label="Contact support">
+        <div class="panel-top"></div>
+        <div class="panel-body">
+          <h2>Need help?</h2>
+          <p class="section-copy">
+            Contact Monoform Apps with details about what happened.
+          </p>
+
+          <div class="contact-row">
+            <strong>Email</strong>
+            <p><a href="mailto:dan@monoformapps.com">dan@monoformapps.com</a></p>
+          </div>
+
+          <div class="contact-row">
+            <strong>Helpful context</strong>
+            <p>Include your device, iOS version, app version, and screenshots if useful.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="before-emailing">
+      <h2>Before emailing support</h2>
+      <p class="section-copy">To make troubleshooting faster, include these details in your message.</p>
+
+      <ul class="checklist">
+        <li><span class="num">1</span><strong>Your device model</strong></li>
+        <li><span class="num">2</span><strong>Your iOS version</strong></li>
+        <li><span class="num">3</span><strong>The Index app version</strong></li>
+        <li><span class="num">4</span><strong>A short description of what happened</strong></li>
+        <li><span class="num">5</span><strong>Screenshots if they help explain the issue</strong></li>
+      </ul>
+    </section>
+
+    <section id="questions">
+      <h2>Common questions</h2>
+      <p class="section-copy">
+        Quick answers about accounts, sync, AI Planner, photo import, Calendar access, and purchase restoration.
+      </p>
+
+      <div class="faq">
+        <details>
+          <summary>Does Index require an account?</summary>
+          <p>No regular account is required to use the main assignment planner. Index may create an anonymous app session only when using AI Planner features, so the backend can secure requests and apply rate limits.</p>
+        </details>
+
+        <details>
+          <summary>Does Index upload my assignments?</summary>
+          <p>Regular assignment tracking is stored on your device. If paid iCloud sync is active, assignments, subjects, and planner history may sync through your private iCloud account. If you use Index AI, the assignment context needed for the request is sent to Index's Supabase Edge Function and OpenAI to generate planning help.</p>
+        </details>
+
+        <details>
+          <summary>How do I turn off Index AI data sharing?</summary>
+          <p>Open Index, go to Settings, then turn off AI Data Sharing. Local assignment planning will keep working. Index AI will ask again before sending Planner prompts or assignment context to Supabase and OpenAI.</p>
+        </details>
+
+        <details>
+          <summary>Does photo import upload images?</summary>
+          <p>No. Selected-photo OCR uses Apple's on-device Vision framework. Images selected for OCR are not uploaded by Index.</p>
+        </details>
+
+        <details>
+          <summary>Why does Index ask for Calendar access?</summary>
+          <p>Calendar access is optional. If enabled, Index can add assignment deadlines to your calendar.</p>
+        </details>
+
+        <details>
+          <summary>How do I restore purchases?</summary>
+          <p>Open Index, go to Settings, open Plans, and use Restore Purchases.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="privacy">
+        <h2>Privacy support</h2>
+        <p>
+          Index stores regular assignment tracking on your device. Optional iCloud sync,
+          AI Planner, Calendar access, photo import, notifications, widgets, and purchases
+          only use the data needed for the feature you choose.
+        </p>
+        <p>
+          For privacy questions or requests, contact
+          <a href="mailto:dan@monoformapps.com?subject=Index%20Privacy%20Question">dan@monoformapps.com</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      &copy; 2026 Monoform Apps. Index is an assignment planning app.
+    </div>
+  </footer>
+</body>
+</html>
